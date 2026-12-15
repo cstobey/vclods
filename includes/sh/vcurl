@@ -6,7 +6,7 @@
 
 function urlen # url encode a string from stdin
 {
-  while IFS='' read -n 1 c ; do [[ "$c" =~ [A-Za-z0-9.~_-] ]] && printf "$c" || printf '%%%02X' "'$c" ; done
+  while read -r -N 1 c ; do [[ "$c" =~ [A-Za-z0-9.~_-] ]] && printf "$c" || printf '%%%02X' "'$c" ; done
 }
 
 vcurl_get_header_value() # takes a HTTP header key name and returns its value from the last vcurl call.
@@ -72,20 +72,23 @@ vcurl_while() # Keep curling until there is no longer a URL to curl.<br />$1 is 
   # TODO: need to be able to optionally pass in data files... or maybe it is better to force those to be created and used on the commandline?
   get_next_url_func=$1
   shift
+  if [[ -z "$get_next_url_func" ]] || ! typeset -f "$get_next_url_func" >/dev/null 2>&1; then
+    echo >&2 "vcurl_while: '$get_next_url_func' is not a valid function"
+    return 1
+  fi
   VCURL_LOOP_COUNTER=0
   typeset -a next_url=("$@")
 
-  vcurl_while_next_url()
-  {
-    typeset -a next_url=()
-    while IFS= read -r l || [ -n "$l" ] ; do
-      [[ $l =~ [^[:space:]] ]] && next_url+=("$l")
-    done < <($get_next_url_func)
-  }
-  [ ${#next_url[@]} -eq 0 ] && vcurl_while_next_url # not on commandline, piped in instead.
-
-  while [ ${#next_url[@]} -gt 0 ] && vcurl_run "${next_url[@]}" ; do
-    (( ++VCURL_LOOP_COUNTER )) ; vcurl_while_next_url
+  while :; do
+    ret=0
+    if [ "${#next_url[@]}" -eq 0 ]; then # not on commandline (or already used), ask the function instead.
+      { "$get_next_url_func" ; ret=$? ; } | while IFS= read -r l || [ -n "$l" ]; do
+        [[ $l =~ [^[:space:]] ]] && next_url+=("$l")
+      done
+      [ "${#next_url[@]}" -gt 0 ] && [ "$ret" -eq 0 ] || break
+    fi
+    vcurl_run "${next_url[@]}" || return $?
+    (( ++VCURL_LOOP_COUNTER )) ; typeset -a next_url=()
   done
 }
 

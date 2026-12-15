@@ -56,7 +56,7 @@ Option | Format | Description
 SET_NOT_PRESENT | \<SET clause without the SET\>\<Optional WHERE clause\> | UPDATEs any rows in the destination table that are not found in the temp table in the provided way.
 DELETE_NOT_PRESENT | \<Optional WHERE clause without the WHERE\> | DELETEs any rows in the destination table that are not found in the temp table and conform to the where clause.
 
-## Modifiers for #mapi, #generate, and #pivot
+## Modifiers for #map, #generate, and #pivot
 These are appened directly to the Command that they modify, so #map + _no_update would be #map_no_update.
 Modifier | Description
 --|--
