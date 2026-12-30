@@ -1,0 +1,4 @@
+[LOG] the dst prefix can be renamed: information_schema
+[LOG] a literal $HOME survives without envsubst
+[LOG] heading
+[LOG] the option replaces the mysql flags

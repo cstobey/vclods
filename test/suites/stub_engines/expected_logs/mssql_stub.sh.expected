@@ -1,0 +1,2 @@
+[LOG] ARGS: -y 0 -X -Smssql.invalid -dstubdb -Ustubuser -Pstubpass -C
+[LOG] SQL: SELECT 'sent to the stub';

@@ -1,0 +1,6 @@
+# Global config for the sh_only run in cases/15_upstream_extras.case: no database settings on purpose.
+VCLOD_USE_CGROUP=0
+VCLOD_LOCK_DIR=/dev/shm/
+VCLOD_ERR_DIR=/dev/shm/
+LOG_BASE_DIR=./logs/
+OPERATIONS_EMAIL=vclods-tests@example.invalid

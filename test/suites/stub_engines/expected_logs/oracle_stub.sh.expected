@@ -1,0 +1,5 @@
+[LOG] SQLPLUS ARGS: -S stubuser/"stubpass"@(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(Host=ora.invalid)(Port=1521))(CONNECT_DATA=(SID=ORCL)))SQL: SELECT 'a dotted host builds a connect descriptor' FROM DUAL;
+[LOG] SET lines: 24
+[LOG] SQLPLUS ARGS: -S stubuser/"stubpass"@ORCL_ALIAS
+[LOG] SQL: SELECT 'a dotless host means the db is a TNS alias' FROM DUAL;
+[LOG] SET lines: 24

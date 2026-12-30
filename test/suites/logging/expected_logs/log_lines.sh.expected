@@ -1,0 +1,5 @@
+[LOG] blank lines are dropped
+[LOG] trailing whitespace is trimmed
+[CUSTOM] tags at the start of a line are kept
+[ERROR] this should be tagged as an error
+[WARNING] stderr can carry its own tag

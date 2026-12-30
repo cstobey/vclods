@@ -1,0 +1,2 @@
+WHILE_EXT_STOP=1 # the config is reloaded between loops and lines, so these stop a running script
+PARA_EXT_STOP=1

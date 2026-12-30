@@ -1,0 +1,3 @@
+[LOG] heredoc style expansion: 42 and a command
+[LOG] from stdin: vclod_dir
+[LOG] url encoded: a%20b%26c%2Fd

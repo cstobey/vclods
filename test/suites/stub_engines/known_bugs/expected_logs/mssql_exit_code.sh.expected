@@ -1,0 +1,4 @@
+[LOG] a good query is a success
+[ERROR] mssql.invalid:stubdb: Msg 50000, the stub was asked to fail
+[ERROR] mssql_fail.sql returned 3
+[LOG] the script carries on

@@ -1,0 +1,23 @@
+CREATE OR REPLACE TEMPORARY TABLE tmp_nt_basic (
+  owner_id INT UNSIGNED NULL DEFAULT NULL, #key nt_owner owner_id #unique nt_pet owner_id
+  owner VARCHAR(50) NOT NULL, #unique nt_owner name
+  pet VARCHAR(50) NOT NULL, #unique nt_pet name
+  legs INT NOT NULL #map nt_pet legs
+);
+#sync nt_owner
+#sync nt_pet
+#append SELECT CONCAT_WS(' ', o.name, p.name, p.legs) FROM nt_pet p JOIN nt_owner o USING (owner_id) ORDER BY 1;
+
+CREATE OR REPLACE TABLE nt_owner (
+  owner_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+CREATE OR REPLACE TABLE nt_pet (
+  pet_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  owner_id INT UNSIGNED NOT NULL,
+  name VARCHAR(50) NOT NULL,
+  legs INT NOT NULL,
+  UNIQUE (owner_id, name)
+) ENGINE=InnoDB;
+INSERT INTO nt_owner (name) VALUES ('funny man');
+INSERT INTO nt_pet (owner_id, name, legs) VALUES (1, 'dog', 3);

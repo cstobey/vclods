@@ -1,0 +1,7 @@
+[LOG] {"a":"plain=get","total":2}
+[LOG] status 200 type application/json
+[LOG] {"a":"from=options","total":2}
+[LOG] {"a": "next_page_1", "next": "http://127.0.0.1:9002/next_page_2.json"}
+[LOG] {"a": "next_page_2"}
+[LOG] {"a":"value1","total":2}
+[LOG] {"a":"value2","total":2}

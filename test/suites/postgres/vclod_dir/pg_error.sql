@@ -1,0 +1,1 @@
+SELECT this_should_fail_with_an_error;

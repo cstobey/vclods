@@ -1,0 +1,6 @@
+[ERROR] Unknown file type nope
+[ERROR] unknown_type.nope returned 99
+[LOG] the script carries on after an unknown file type 99
+[ERROR] Unknown file type users
+[ERROR] daily.users.sh returned 99
+[ERROR] grammar_unknown_ext.sh returned 99

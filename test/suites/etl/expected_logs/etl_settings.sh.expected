@@ -1,0 +1,5 @@
+[LOG] row based replication statements by default: 1
+[LOG] with ETL_EXT_ROW_REP=0: 0
+[WARNING] Empty input: nt_empty.etl-nt_min
+[WARNING] Empty input: nt_empty_file.etl-nt_min
+[LOG] CONNECTION_ID: <id>

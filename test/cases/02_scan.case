@@ -1,0 +1,12 @@
+# what a directory run picks up, and in which order (one job at a time, each script appends to a file)
+d="$CASE_DIR/scan" ; mkdir -p "$d/sub"
+case_config VCLOD_JOBS=1
+for n in 9_nine 10_ten 2_two ; do echo "echo $n >>$CASE_DIR/order" >"$d/$n.sh" ; done
+echo "echo nested >>$CASE_DIR/order" >"$d/sub/1_nested.sh"
+echo "echo files without an extension are not scripts >>$CASE_DIR/order" >"$d/no_extension"
+echo "SCAN_CONFIG=sourced_before_each_script_but_never_run_as_one" >"$d/config"
+: >"$d/empty.sh"
+ln -s 2_two.sh "$d/5_link.sh" # relative: still resolves when work/ is copied back to the host
+env CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$d/" >"$CASE_OUT" 2>&1 </dev/null
+# numbers in names sort as numbers, a symlink runs its target, subdirectories are searched
+expect_file "$CASE_DIR/order" 2_two 2_two 9_nine 10_ten nested

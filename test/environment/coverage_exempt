@@ -1,0 +1,21 @@
+# Names coverage.sh should not list, one per line: <function or variable> <why no test names it>
+vclod_operation          used by nearly every test
+vclod_load_local_config  runs before every script; cases/05_config checks its results
+get_semaphore_lock       runs before every script; cases/04_locking checks its results
+pre_exit_trap            internal to the trap helpers; leaks are caught by the runner's leak checks
+post_exit_trap           internal to the trap helpers; leaks are caught by the runner's leak checks
+add_file_cleanup         internal to the trap helpers; leaks are caught by the runner's leak checks
+add_cleanup_children     internal to the trap helpers; leaks are caught by the runner's leak checks
+S                        set by the framework for each script, not a setting
+LF                       set by the framework for each script, not a setting
+ELF                      set by the framework for each script, not a setting
+LOG_FILE                 set by the framework for each script, not a setting
+n                        an awk function inside includes/sh/etl, not a shell function
+vclod_mysql_connection    called by .sql/.dst; exercised by vclod_dir/connections and most SQL tests
+vclod_postgres_connection called by .sql/.dst; exercised by vclod_dir/postgres
+vclod_mssql_connection    called by .sql/.dst; exercised by vclod_dir/stub_engines (stub sqlcmd)
+vclod_oracle_connection   called by .sql/.dst; exercised by vclod_dir/stub_engines (stub sqlplus)
+setup_cgroup_v1           NOT TESTED: needs a writable cgroup fs, which the test container does not have
+cleanup_cgroup_v1         NOT TESTED: needs a writable cgroup fs, which the test container does not have
+VCLOD_USE_CGROUP          set to 0 by the suite config; the cgroup branches are NOT TESTED (see above)
+etl_explode_coroutine    only reached by #explode definitions: suites/etl/vclod_dir/from_upstream/test_etl/modes (rows.diff.etlsql)

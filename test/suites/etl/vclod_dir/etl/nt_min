@@ -1,0 +1,4 @@
+CREATE OR REPLACE TEMPORARY TABLE tmp_nt_min (
+  name VARCHAR(50) NOT NULL #unique nt_min name
+);
+#sync nt_min

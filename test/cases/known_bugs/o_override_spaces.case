@@ -1,0 +1,5 @@
+# an O_ override whose value has a space should arrive whole, not be split into a value and a command
+case_config
+echo 'echo "$CFG_SPACES" >'"$CASE_DIR/out_value" >"$CASE_DIR/show.sh"
+env O_CFG_SPACES='two words' CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$CASE_DIR/show.sh" >"$CASE_OUT" 2>&1 </dev/null
+expect_file "$CASE_DIR/out_value" 'two words'

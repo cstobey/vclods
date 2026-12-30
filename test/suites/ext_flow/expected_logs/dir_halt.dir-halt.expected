@@ -1,0 +1,4 @@
+[LOG] the first step runs
+[LOG] this should fail with an error
+[ERROR] 02_fails.sh returned 5
+[ERROR] dir_halt.dir-halt returned 1

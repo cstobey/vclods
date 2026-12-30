@@ -1,0 +1,6 @@
+[LOG] error lines on stderr: 1
+[LOG] error lines on stdout: 0
+[LOG] a failing query returns non-zero
+[LOG] a good query returns 0
+[LOG] a failed login returns non-zero
+[LOG] login error lines on stderr: 1

@@ -1,0 +1,9 @@
+# post hook stdout and stderr both land in the post-process error file; neither may overwrite the other
+printf '%s\n' 'echo hook stdout line' 'echo >&2 hook stderr line' >/var/tmp/nt_pelf_hook
+case_config LOG_POST_PROCESS=/var/tmp/nt_pelf_hook
+echo 'echo hello' >"$CASE_DIR/pelf.sh"
+env CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$CASE_DIR/pelf.sh" >"$CASE_OUT" 2>&1 </dev/null
+cat "$CASE_DIR"/logs/logging_post_process.*.err >"$CASE_DIR/pelf" 2>/dev/null
+expect_grep 'hook stdout line' "$CASE_DIR/pelf"
+expect_grep 'hook stderr line' "$CASE_DIR/pelf"
+rm -f /var/tmp/nt_pelf_hook

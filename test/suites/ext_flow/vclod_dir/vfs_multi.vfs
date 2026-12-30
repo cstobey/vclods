@@ -1,0 +1,9 @@
+echo the first run is compared with a virtual file
+#fifo vfs_expected
+the first run is compared with a virtual file
+#fifo vfs_script
+echo the second run sources a virtual file
+#run vfs_multi_a.diff-vfs_expected.sh
+this line is not used by the second run
+#run vfs_multi_b.sh-vfs_script
+trailing text is passed through

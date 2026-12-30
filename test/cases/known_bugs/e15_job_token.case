@@ -1,0 +1,9 @@
+# a script that stops in check_dirs should give its job token back, or a directory run can hang (KNOWN_BUGS.md, entry 15)
+d="$CASE_DIR/tokens" ; mkdir -p "$d/bad" "$d/zz"
+case_config VCLOD_JOBS=1
+echo 'LOG_BASE_DIR=/nonexistent/' >"$d/bad/config"
+for n in 1 2 3 ; do echo 'echo this shouldnt show up' >"$d/bad/b_$n.sh" ; done
+echo "echo ran >$CASE_DIR/last_ran" >"$d/zz/last.sh"
+timeout 60 env CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$d/" >"$CASE_OUT" 2>&1 </dev/null
+[ "$?" -eq 124 ] && err "$NT_CASE: the directory run hung"
+[ -e "$CASE_DIR/last_ran" ] || err "$NT_CASE: the last script never ran"

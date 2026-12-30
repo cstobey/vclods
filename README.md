@@ -98,7 +98,7 @@ Optional | post process script | As defined in `$LOG_POST_PROCESS`
 
 ## Examples
 ### Pseudocode Examples: Note `.` is shorthand for `|`, so VCLODScript names are self-descriptive
-* For more examples, look in this repo's test directory. Output is compared to `test/expected_*`
+* For more examples, look in this repo's test directory. Output is compared to `test/suites/*/expected_*`
 * script.sh: run a script in directory context (VCLODs handles Timing, Configuration, Locking, Logging, ...)
 * script.sql.sh: script.sh except it spits out SQL to avoid connection call
 * script.sh.sql: a query generates a shell script (usually curl)
@@ -150,6 +150,14 @@ Output will be: `[Log] Hello World` in all 3 cases.
 
 First, create and setup the `./test/secure_config` file to have the right MySQL permissions (need to specify `$VCLOD_MYSQL_HOST`, `$VCLOD_MYSQL_USER`, `$VCLOD_MYSQL_PASSWORD`, and `$LOG_SQL_HOST`).
 
-`./run_tests.sh` - confirms that the proper log files are generated with the right contents; checks syslog; checks post_process log2sql; prints all output to the terminal
+`./test/run_tests.sh` - confirms that the proper log files are generated with the right contents; checks syslog; checks post_process log2sql; prints all output to the terminal
 
-`./run_tests.sh | cat` - does the same thing, but with no output except on test error.
+`./test/run_tests.sh | cat` - does the same thing, but with no output except on test error.
+
+`./test/run_tests.sh suites/smoke/vclod_dir/smoke_log.sh` - runs one test (path relative to `test/`) and prints its log.
+
+With Docker there is nothing to set up: `./docker_run_tests.sh` in [vclods-docker](https://github.com/joshurbain/vclods-docker) starts the
+databases and runs the same suites.
+
+See [test/README.md](test/README.md) for the requirements, the layout and how to add tests, and
+[test/KNOWN_BUGS.md](test/KNOWN_BUGS.md) for known framework bugs.

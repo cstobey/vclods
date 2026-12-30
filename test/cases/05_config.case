@@ -1,0 +1,11 @@
+# precedence: environment < global config < the script's own directory config < O_ overrides; no inheritance
+d="$CASE_DIR/conf" ; mkdir -p "$d/child"
+case_config 'CFG_VALUE=global' 'CFG_ENV_WINS=${CFG_ENV_WINS:=global}'
+echo 'CFG_VALUE=local' >"$d/config"
+echo 'echo "$CFG_VALUE $CFG_ENV_WINS" >'"$CASE_DIR/local_out" >"$d/show.sh"
+echo 'echo "$CFG_VALUE" >'"$CASE_DIR/child_out" >"$d/child/show_child.sh"
+env CFG_VALUE=environment CFG_ENV_WINS=environment CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$d/" >"$CASE_OUT" 2>&1 </dev/null
+expect_file "$CASE_DIR/local_out" 'local environment'
+expect_file "$CASE_DIR/child_out" 'global' # the parent directory's config is not inherited
+env O_CFG_VALUE=override CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$d/show.sh" >"$CASE_OUT" 2>&1 </dev/null
+expect_file "$CASE_DIR/local_out" 'override global'

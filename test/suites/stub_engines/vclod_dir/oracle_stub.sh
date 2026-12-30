@@ -1,0 +1,2 @@
+echo "SELECT 'a dotted host builds a connect descriptor' FROM DUAL;" | VCLOD_SRC_ENGINE=oracle VCLOD_ORACLE_HOST=ora.invalid VCLOD_ORACLE_DB=ORCL VCLOD_ORACLE_USER=stubuser VCLOD_ORACLE_PASSWORD=stubpass vclod_operation oracle_ez.sql
+echo "SELECT 'a dotless host means the db is a TNS alias' FROM DUAL;" | VCLOD_SRC_ENGINE=oracle VCLOD_ORACLE_HOST=tns VCLOD_ORACLE_DB=ORCL_ALIAS VCLOD_ORACLE_USER=stubuser VCLOD_ORACLE_PASSWORD=stubpass vclod_operation oracle_tns.sql

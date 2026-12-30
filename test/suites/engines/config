@@ -1,0 +1,27 @@
+# Global config for the --all-engines stage (real SQL Server and Oracle). Connection settings come from the compose
+# environment; run_tests.sh creates the SQL Server database and login and the Oracle TNS alias first.
+VCLOD_USE_CGROUP=0
+VCLOD_JOBS=4 # SQL Server runs under emulation on arm64 hosts; keep the load modest
+VCLOD_LOCK_DIR=/dev/shm/
+VCLOD_ERR_DIR=${LOCAL_DIR:?}/work/${NT_STAGE:-engines}/err/ # kept after the run (the .err files hold each script's stderr)
+VCLOD_MYSQL_HOST=${NT_MARIADB_HOST:?}
+VCLOD_MYSQL_USER=${NT_MARIADB_USER:?}
+VCLOD_MYSQL_PASSWORD=${NT_MARIADB_PASSWORD:?}
+VCLOD_MYSQL_DB=test
+VCLOD_MSSQL_HOST=${NT_MSSQL_HOST:?} # matches the certificate name; sqlcmd 18 checks it (no -C anywhere)
+VCLOD_MSSQL_DB=test
+VCLOD_MSSQL_USER=vclods_test
+VCLOD_MSSQL_PASSWORD=${NT_MSSQL_APP_PASSWORD:?}
+VCLOD_ORACLE_HOST=${NT_ORACLE_HOST:?} # no dot: the framework treats DB as a TNS alias
+VCLOD_ORACLE_DB=NT_ORACLE
+VCLOD_ORACLE_USER=vclods_test
+VCLOD_ORACLE_PASSWORD=${NT_ORACLE_APP_PASSWORD:?}
+
+LOG_BASE_DIR=${LOCAL_DIR:?}/work/${NT_STAGE:-engines}/logs/
+TEE_EXT_DIR=${LOCAL_DIR:?}/work/${NT_STAGE:-engines}/files/
+OUT_EXT_DIR=${LOCAL_DIR:?}/work/${NT_STAGE:-engines}/files/
+OPERATIONS_EMAIL=vclods-tests@example.invalid
+VCLOD_POSTGRES_HOST=${NT_POSTGRES_HOST:?}
+VCLOD_POSTGRES_USER=${NT_POSTGRES_USER:?}
+VCLOD_POSTGRES_PASSWORD=${NT_POSTGRES_PASSWORD:?}
+VCLOD_POSTGRES_DB=test

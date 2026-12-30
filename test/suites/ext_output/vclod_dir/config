@@ -1,0 +1,2 @@
+OUT_EXT_FILE_SHARD=fixed # a fixed shard keeps the file names stable
+TEE_EXT_FILE_SHARD=fixed

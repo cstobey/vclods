@@ -1,4 +1,5 @@
+**/.DS_Store
 test/logs/
 test/secure_config
-test/tmp_files/
 test/files/
+test/work/

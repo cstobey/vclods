@@ -1,0 +1,6 @@
+[LOG] a 404 returns 22 and status 404
+[WARNING] URL Redirect Location: /page_1.json
+[LOG] {"a":"value1","total":2}
+[LOG] after the redirect the status is 200
+[ERROR] curl: (7) Failed to connect to 127.0.0.1 port 9: Connection refused
+[LOG] a refused connection returns 7

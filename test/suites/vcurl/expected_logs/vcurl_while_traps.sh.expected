@@ -1,0 +1,3 @@
+[LOG] {"a":"first=call","total":2}
+[LOG] {"a":"v={a,b}*?[c]","total":2}
+[LOG] IFS is unchanged: yes

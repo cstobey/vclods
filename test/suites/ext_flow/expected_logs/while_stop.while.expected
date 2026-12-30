@@ -1,0 +1,2 @@
+[LOG] the loop runs once before the stop flag is read
+[ERROR] while_stop.while returned 42

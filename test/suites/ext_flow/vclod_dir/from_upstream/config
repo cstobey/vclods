@@ -1,0 +1,10 @@
+# These tests come from the framework's original test/ suite (moved here unchanged when
+# test/ was split into suites). This config restores the global settings they were written against (the old test/config);
+# configs are not inherited, so subdirectories without their own config get a copy of this one.
+VCLOD_MYSQL_DB=information_schema
+LOG_BASE_DIR=./logs/ # some expected logs print this path; run_tests.sh links test/logs and test/files to the stage's work dir
+TEE_EXT_DIR=./files/
+OUT_EXT_DIR=./files/
+SHARD_EXT_COUNT=2
+SPLIT_EXT_COUNT=2
+PARA_EXT_JOBS=2

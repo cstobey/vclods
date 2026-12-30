@@ -1,0 +1,19 @@
+# vclod_do_dir must refuse to start without its required settings
+expect_rc 1 env CONFIG_FILE="$CASE_DIR/does_not_exist" "$VCLOD_DO" "$CASE_DIR/x.sh"
+expect_grep 'CONFIG_FILE must exist'
+
+case_config
+expect_fail env CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO"
+expect_grep 'Missing a directory or file to process'
+
+for v in LOG_BASE_DIR VCLOD_ERR_DIR OPERATIONS_EMAIL ; do
+  case_config "$v="
+  expect_fail env CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$CASE_DIR/x.sh"
+  expect_grep "$v"
+done
+
+for v in LOG_BASE_DIR VCLOD_ERR_DIR VCLOD_LOCK_DIR ; do
+  case_config "$v=$CASE_DIR/does_not_exist/"
+  expect_rc 1 env CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$CASE_DIR/x.sh"
+  expect_grep "$v must be an existing, writable directory"
+done

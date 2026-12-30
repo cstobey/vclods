@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stub sqlplus for the test suite: shows the connect string and what arrives on stdin (SET prelude counted, not echoed).
+echo "SQLPLUS ARGS: $*"
+awk '/^SET /{n++; next} {print "SQL: "$0} END {print "SET lines: "n}'

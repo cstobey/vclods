@@ -1,0 +1,10 @@
+# a path that does not exist makes stdin the script; its directory is the current directory
+d="$CASE_DIR/cwd" ; mkdir -p "$d"
+case_config
+echo 'STDIN_CFG=from_the_current_directory' >"$d/config"
+( cd "$d" && echo 'echo "$STDIN_CFG $(basename "$INPUT_DIR")" >'"$CASE_DIR/stdin_out" | env CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" virtual_name.sh >"$CASE_OUT" 2>&1 )
+expect_file "$CASE_DIR/stdin_out" 'from_the_current_directory cwd'
+# an empty file is skipped even when it is the only thing asked for: nothing runs and nothing is logged
+: >"$d/empty.sh"
+env CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$d/empty.sh" >"$CASE_OUT" 2>&1 </dev/null
+ls "$CASE_DIR"/logs/empty.sh.* >/dev/null 2>&1 && err "$NT_CASE: an empty file should not run"

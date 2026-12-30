@@ -1,0 +1,1 @@
+echo "SELECT 1;" | VCLOD_SRC_ENGINE=mssql VCLOD_MSSQL_HOST=h.invalid VCLOD_MSSQL_DB=d VCLOD_MSSQL_USER=u VCLOD_MSSQL_PASSWORD='p%sw\ord' vclod_operation conn_chars.sql 2>/dev/null | grep '^ARGS:' || :

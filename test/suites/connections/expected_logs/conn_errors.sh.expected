@@ -1,0 +1,5 @@
+[ERROR] A DB connection argument is required to use the .sql extension (see docs for details)
+[ERROR] conn_no_db.sql returned 1
+[ERROR] Unknown engine type nosuchdb
+[ERROR] conn_engine.sql returned 1
+[ERROR] .sql: the source is down, skipping this run

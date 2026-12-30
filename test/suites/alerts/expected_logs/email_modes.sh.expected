@@ -1,0 +1,12 @@
+[LOG] MAIL ARGS: -s 'inline_report' vclods-tests@example.invalid
+[LOG] MAIL BODY:
+[LOG] this row is mailed inline
+[LOG] MAIL ARGS: -E -s 'attached report' -a <file> support@example.invalid
+[LOG] MAIL BODY:
+[LOG] Report attached containing 1 /app/test/work/stubs/email_ext_file entries
+[LOG] MAIL ATTACHMENT:
+[LOG] this row is mailed as an attachment
+[LOG] MAIL BODY:
+[LOG] see the attachment from email_body, 2 pages
+[ERROR] email_empty.email returned 1
+[ERROR] email_modes.sh returned 1

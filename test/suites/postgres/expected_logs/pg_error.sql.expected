@@ -1,0 +1,4 @@
+[ERROR] postgres:test: ERROR:  column "this_should_fail_with_an_error" does not exist
+[ERROR] postgres:test: LINE 1: SELECT this_should_fail_with_an_error;
+[ERROR] postgres:test:                ^
+[ERROR] pg_error.sql returned 3

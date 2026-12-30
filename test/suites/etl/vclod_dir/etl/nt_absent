@@ -1,0 +1,23 @@
+CREATE OR REPLACE TEMPORARY TABLE tmp_nt_absent (
+  name VARCHAR(50) NOT NULL, #unique nt_live name #unique nt_soft name
+  note VARCHAR(50) NOT NULL #map_no_update nt_live note #map nt_soft note
+  #generate nt_soft is_active 1
+);
+#sync nt_live DELETE_NOT_PRESENT
+#sync nt_soft SET_NOT_PRESENT is_active=0
+#append SELECT CONCAT_WS(' ', 'live', name, note) FROM nt_live ORDER BY 1;
+#append SELECT CONCAT_WS(' ', 'soft', name, note, is_active) FROM nt_soft ORDER BY 1;
+
+CREATE OR REPLACE TABLE nt_live (
+  nt_live_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL UNIQUE,
+  note VARCHAR(50) NOT NULL
+) ENGINE=InnoDB;
+CREATE OR REPLACE TABLE nt_soft (
+  nt_soft_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL UNIQUE,
+  note VARCHAR(50) NOT NULL,
+  is_active TINYINT NOT NULL DEFAULT 1
+) ENGINE=InnoDB;
+INSERT INTO nt_live (name, note) VALUES ('kept', 'old note'), ('gone', 'old note');
+INSERT INTO nt_soft (name, note) VALUES ('kept', 'old note'), ('gone', 'old note');

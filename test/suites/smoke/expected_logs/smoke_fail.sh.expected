@@ -1,0 +1,2 @@
+[LOG] this should fail with an error
+[ERROR] smoke_fail.sh returned 3

@@ -1,0 +1,36 @@
+# the commands INSTALL.sh writes to /usr/local/bin
+# REQUIRES: installed
+for c in vclod vsql vdst vps vkill ; do [ -x "/usr/local/bin/$c" ] || err "$NT_CASE: INSTALL.sh did not write $c" ; done
+case_config
+cd "$CASE_DIR"
+
+# vclod is the installed way to start a run
+echo "echo started by the installed command >$CASE_DIR/vclod_out" >"$CASE_DIR/hello.sh"
+env CONFIG_FILE="$CASE_DIR/config" vclod "$CASE_DIR/hello.sh" >"$CASE_OUT" 2>&1 </dev/null
+expect_file "$CASE_DIR/vclod_out" 'started by the installed command'
+
+# vsql and vdst run piped SQL on the SRC and DST connections
+echo "SELECT 'vsql reaches the source';" | env CONFIG_FILE="$LOCAL_DIR/environment/config" vsql >"$CASE_OUT" 2>&1
+expect_grep 'vsql reaches the source'
+echo "SELECT 'vdst reaches the destination';" | env CONFIG_FILE="$LOCAL_DIR/environment/config" vdst >"$CASE_OUT" 2>&1
+expect_grep 'vdst reaches the destination'
+
+# vps: usage for an unknown flag, and a LOCKED row for a running script
+vps -x >"$CASE_OUT" 2>&1
+expect_grep 'Usage'
+echo 'sleep 4' >"$CASE_DIR/slow.sh"
+env CONFIG_FILE="$CASE_DIR/config" vclod "$CASE_DIR/slow.sh" >/dev/null 2>&1 </dev/null &
+sleep 1
+env VCLOD_USE_CGROUP=0 VCLOD_LOCK_DIR="$CASE_DIR/lock" vps >"$CASE_OUT" 2>&1
+expect_grep 'slow.sh LOCKED'
+wait
+
+# vkill: refuses anything but a pid, and kills a whole process tree
+expect_rc 1 env VCLOD_USE_CGROUP=0 vkill not_a_pid
+expect_grep 'Pid must be a number'
+ksh -c 'sleep 314 & sleep 314' &
+p=$!
+sleep 1
+env VCLOD_USE_CGROUP=0 vkill "$p" >"$CASE_OUT" 2>&1
+sleep 1
+ps -eo args | grep -q '^sleep 314' && { err "$NT_CASE: vkill left part of the process tree running" ; pkill -f '^sleep 314' ; }

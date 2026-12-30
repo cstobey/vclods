@@ -1,0 +1,1 @@
+END {print NR" lines, last one: "$0}

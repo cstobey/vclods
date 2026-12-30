@@ -1,0 +1,6 @@
+[LOG] steps can come from another directory
+[LOG] this should fail with an error
+[ERROR] 02_bad.sh returned 3
+[ERROR] sub Directory Failed (the context is shown)
+[ERROR] dir_ctx.dir returned 3
+[LOG] the script carries on after the failed directory

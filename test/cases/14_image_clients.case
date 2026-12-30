@@ -1,0 +1,8 @@
+# the image ships real SQL Server and Oracle clients on both architectures (base commit 1f246c9); checked without the suite's stubs
+# REQUIRES: image
+real_path="${PATH#"$STUB_DIR:"}"
+expect_rc 0 env PATH="$real_path" sqlcmd -?
+expect_grep 'sqlcmd'
+expect_rc 0 env PATH="$real_path" sqlplus -V
+expect_grep 'SQL\*Plus: Release 23'
+[ "$TNS_ADMIN" = /app/oracle_config ] || err "$NT_CASE: TNS_ADMIN should be /app/oracle_config, got '$TNS_ADMIN'"

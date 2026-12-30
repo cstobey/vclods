@@ -1,0 +1,5 @@
+[ERROR] cat: /app/test/suites/ext_text/vclod_dir/nofile: No such file or directory
+[LOG] warnings can be turned off
+[ERROR] add_quiet.add-nofile returned 1
+[LOG] files can come from another directory
+[LOG] this part lives in the parts directory

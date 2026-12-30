@@ -1,0 +1,16 @@
+CREATE OR REPLACE TEMPORARY TABLE tmp_nt_mod (
+  name VARCHAR(50) NOT NULL, #unique nt_mod name
+  hi INT NULL, #map_greatest nt_mod hi
+  lo INT NULL, #map_least nt_mod lo
+  forced INT NULL, #map_always nt_mod forced
+  soft INT NULL #map nt_mod soft
+);
+#sync nt_mod
+#append SELECT CONCAT_WS(' ', name, hi, lo, IFNULL(forced, 'null'), soft) FROM nt_mod ORDER BY 1;
+
+CREATE OR REPLACE TABLE nt_mod (
+  nt_mod_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL UNIQUE,
+  hi INT NULL, lo INT NULL, forced INT NULL, soft INT NULL
+) ENGINE=InnoDB;
+INSERT INTO nt_mod (name, hi, lo, forced, soft) VALUES ('x', 5, 5, 5, 5), ('z', 5, 5, 5, 5);

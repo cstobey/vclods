@@ -32,5 +32,5 @@ should I add a retry?
 pp_etl_log2sql_compute_variables Line 1:
 should I validate that tag is surrounded by `[]`s?
 
-test/vclod_dir/test_etl/modes/etl/co_inc_find Line 2:
+test/suites/etl/vclod_dir/from_upstream/test_etl/modes/etl/co_inc_find Line 2:
 for some reason, the order is always randomly wrong... doing the diff in the test itself

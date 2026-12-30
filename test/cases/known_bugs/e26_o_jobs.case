@@ -1,0 +1,7 @@
+# O_VCLOD_JOBS should change how many scripts of a directory run at once (entry 26)
+d="$CASE_DIR/jobs" ; mkdir -p "$d"
+case_config VCLOD_JOBS=1
+for n in 1 2 3 ; do echo "echo s >>$CASE_DIR/timeline ; sleep 2 ; echo e >>$CASE_DIR/timeline" >"$d/job_$n.sh" ; done
+env O_VCLOD_JOBS=3 CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$d/" >"$CASE_OUT" 2>&1 </dev/null
+awk '/s/ {n++ ; if (n > m) m = n} /e/ {n--} END {print "peak " m " left " n}' "$CASE_DIR/timeline" >"$CASE_DIR/peak"
+expect_file "$CASE_DIR/peak" 'peak 3 left 0'

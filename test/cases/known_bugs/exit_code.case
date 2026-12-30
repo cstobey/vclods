@@ -1,0 +1,7 @@
+# the exit code of a run should say whether its scripts passed
+case_config
+echo 'echo this passes' >"$CASE_DIR/passes.sh"
+echo 'exit 3' >"$CASE_DIR/fails.sh"
+expect_rc 0 env CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$CASE_DIR/passes.sh"
+cp "$CASE_OUT" "$CASE_DIR/out_passes"
+expect_fail env CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$CASE_DIR/fails.sh"

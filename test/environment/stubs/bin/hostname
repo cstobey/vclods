@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stub hostname for the test suite: the image has no hostname command (see cases/known_bugs/image_commands.case)
+# and alert subjects must not depend on the container id.
+echo vclods-test-host

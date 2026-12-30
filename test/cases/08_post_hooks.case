@@ -1,0 +1,46 @@
+# the post.sh hooks that run after every script
+mkdir -p "$CASE_DIR/mail"
+echo 'echo >&2 something went wrong in $(basename "$S")' >"$CASE_DIR/noisy.sh"
+echo 'echo all is well' >"$CASE_DIR/quiet.sh"
+run() { env NT_CAPTURE_DIR="$CASE_DIR/mail" CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$@" >"$CASE_OUT" 2>&1 </dev/null ; }
+
+# external_script: LOG_POST_PROCESS is sourced with the script's log context, unless it lives under the framework
+echo 'echo "hook saw $LF" >>'"$CASE_DIR/hook_out" >"$CASE_DIR/hook"
+case_config "LOG_POST_PROCESS=$CASE_DIR/hook"
+run "$CASE_DIR/quiet.sh"
+[ -e "$CASE_DIR/hook_out" ] && err "$NT_CASE: a LOG_POST_PROCESS file under the framework directory should be refused"
+cp "$CASE_DIR/hook" /var/tmp/nt_post_hook
+case_config LOG_POST_PROCESS=/var/tmp/nt_post_hook
+run "$CASE_DIR/quiet.sh"
+expect_grep "^hook saw $CASE_DIR/logs/quiet.sh.[0-9]+.log$" "$CASE_DIR/hook_out"
+rm -f /var/tmp/nt_post_hook
+
+# extra_error_email: a second address gets the errors of a script; nothing is sent for a clean script
+case_config EXTRA_ERROR_EMAIL=extra@example.invalid
+run "$CASE_DIR/quiet.sh"
+ls "$CASE_DIR"/mail/mail.* >/dev/null 2>&1 && err "$NT_CASE: a clean script should not mail EXTRA_ERROR_EMAIL"
+run "$CASE_DIR/noisy.sh"
+expect_grep 'extra@example.invalid$' "$CASE_DIR/mail/mail.Script_error_digest_on_vclods_test_host"
+expect_grep 'something went wrong in noisy.sh' "$CASE_DIR/mail/mail.Script_error_digest_on_vclods_test_host"
+
+# slack_errors: errors are posted to SLACK_API_URL (the test web server keeps what it receives)
+case_config "SLACK_API_URL=$TEST_WEBHOST/capture/case_slack_errors" SLACK_CHANNEL=case_channel SLACK_EMOJI=:case:
+run "$CASE_DIR/noisy.sh"
+expect_grep '"channel": "case_channel".*"icon_emoji": ":case:".*something went wrong in noisy.sh' "$NT_CAPTURE_DIR/case_slack_errors"
+
+# RM_ERR_FILE: the per-script error file is removed after the hooks unless it is set to 0
+case_config
+run "$CASE_DIR/noisy.sh"
+ls "$CASE_DIR"/err/noisy.sh.*.err >/dev/null 2>&1 && err "$NT_CASE: the error file should be removed by default"
+case_config RM_ERR_FILE=0
+run "$CASE_DIR/noisy.sh"
+kept="$(ls "$CASE_DIR"/err/noisy.sh.*.err 2>/dev/null | head -1)"
+[ -n "$kept" ] && expect_grep 'something went wrong in noisy.sh' "$kept" || err "$NT_CASE: RM_ERR_FILE=0 should keep the error file"
+
+# log2sql: a log that cannot be loaded is kept as <log>.sql_failed; SHOULD_PP_LOG2SQL=0 turns the hook off
+case_config LOG_SQL_HOST=nonexistent.invalid LOG_SQL_DB=test LOG_SQL_ENGINE=mysql LOG_SQL_USER=nobody LOG_SQL_PASSWORD=not_a_real_password SHOULD_PP_LOG2SQL=0
+run "$CASE_DIR/quiet.sh"
+ls "$CASE_DIR"/logs/*.sql_failed >/dev/null 2>&1 && err "$NT_CASE: SHOULD_PP_LOG2SQL=0 should skip the log2sql hook"
+case_config LOG_SQL_HOST=nonexistent.invalid LOG_SQL_DB=test LOG_SQL_ENGINE=mysql LOG_SQL_USER=nobody LOG_SQL_PASSWORD=not_a_real_password
+run "$CASE_DIR/quiet.sh"
+ls "$CASE_DIR"/logs/quiet.sh.*.log.sql_failed >/dev/null 2>&1 || err "$NT_CASE: a log that log2sql cannot load should be kept as .sql_failed"

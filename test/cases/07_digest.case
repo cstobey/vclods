@@ -1,0 +1,12 @@
+# a run without a terminal mails one digest of everything that went to stderr; a clean run mails nothing
+case_config
+mkdir -p "$CASE_DIR/mail_noisy" "$CASE_DIR/mail_quiet"
+echo 'echo >&2 put this in the digest' >"$CASE_DIR/noisy.sh"
+echo 'echo nothing to report' >"$CASE_DIR/quiet.sh"
+env NT_CAPTURE_DIR="$CASE_DIR/mail_noisy" CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$CASE_DIR/noisy.sh" >"$CASE_OUT" 2>&1 </dev/null
+m="$CASE_DIR/mail_noisy/mail.Script_error_digest_on_vclods_test_host"
+expect_grep "^MAIL ARGS: -s 'Script error digest on vclods-test-host' vclods-tests@example.invalid$" "$m"
+expect_grep "^[0-9]+ $CASE_DIR/noisy.sh$" "$m"
+expect_grep '\[ERROR\] put this in the digest$' "$m"
+env NT_CAPTURE_DIR="$CASE_DIR/mail_quiet" CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$CASE_DIR/quiet.sh" >"$CASE_OUT" 2>&1 </dev/null
+ls "$CASE_DIR"/mail_quiet/mail.* >/dev/null 2>&1 && err "$NT_CASE: a clean run should not send mail"

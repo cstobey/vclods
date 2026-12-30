@@ -1,0 +1,16 @@
+# docker-entrypoint.sh: the default command writes /etc/vclods from the environment, anything else does not
+# REQUIRES: image
+rm -f /etc/vclods
+/docker-entrypoint.sh true >"$CASE_OUT" 2>&1 </dev/null
+[ -e /etc/vclods ] && err "$NT_CASE: a non-default command should not write /etc/vclods"
+env VCLOD_ENGINE=mysql VCLOD_HOST=entry-host VCLOD_USER=entry-user VCLOD_PASSWORD=entry-pass VCLOD_DB=entry-db \
+  OPERATIONS_EMAIL=entry@example.invalid /docker-entrypoint.sh vclods >"$CASE_OUT" 2>&1 </dev/null
+for line in VCLOD_USE_CGROUP=0 VCLOD_LOCK_DIR=/dev/shm/ VCLOD_ERR_DIR=/dev/shm/ LOG_BASE_DIR=/tmp/ VCLOD_ENGINE=mysql \
+    VCLOD_HOST=entry-host VCLOD_USER=entry-user VCLOD_PASSWORD=entry-pass VCLOD_DB=entry-db OPERATIONS_EMAIL=entry@example.invalid ; do
+  expect_grep "^$line$" /etc/vclods
+done
+# and that file is enough to run a script
+echo "echo the entrypoint config works >$CASE_DIR/entry_out" >"$CASE_DIR/hello.sh"
+vclod "$CASE_DIR/hello.sh" >"$CASE_OUT" 2>&1 </dev/null
+expect_file "$CASE_DIR/entry_out" 'the entrypoint config works'
+rm -f /etc/vclods /tmp/hello.sh.*.log

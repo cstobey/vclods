@@ -1,0 +1,11 @@
+#!/bin/sh
+# Stub sqlcmd for the test suite: shows what the mssql connection passes, in the shape real sqlcmd output has.
+# STUB_FAIL in the statement makes it fail like a server error; STUB_NULLS makes it pad a row with NUL bytes.
+sql="$(cat)"
+case "$sql" in
+  *STUB_FAIL*) echo >&2 'Msg 50000, the stub was asked to fail' ; exit 3 ;;
+  *STUB_NULLS*) printf 'padded with nulls\000\000\n' ; exit 0 ;;
+esac
+printf 'ARGS:' ; printf ' %s' "$@" ; printf '\n'
+printf '%s\n' "$sql" | sed 's/^/SQL: /'
+echo '(2 rows affected)'

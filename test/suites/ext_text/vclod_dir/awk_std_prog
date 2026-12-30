@@ -1,0 +1,2 @@
+@include "std"
+{print pre_if("std: ", $0); print if_or("", "defaults work too")}

@@ -1,0 +1,3 @@
+ETL_EXT_DIR="$INPUT_DIR/etl" # the table definitions
+DIFF_EXT_DIR="$INPUT_DIR/diff" # what each definition should leave in the tables
+DIR_ERR_SHOULD_EXIT=0 # one failing definition should not hide the results of the others

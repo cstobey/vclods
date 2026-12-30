@@ -1,0 +1,1 @@
+echo "SELECT STUB_NULLS;" | VCLOD_SRC_ENGINE=mssql VCLOD_MSSQL_HOST=mssql.invalid VCLOD_MSSQL_DB=stubdb VCLOD_MSSQL_USER=stubuser VCLOD_MSSQL_PASSWORD=stubpass vclod_operation mssql_nulls.sql 2>/dev/null

@@ -1,0 +1,34 @@
+# one instance per script unless VCLOD_BATCH_JOBS says otherwise; a second one aborts instead of waiting
+case_config
+run() { env CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$@" ; }
+echo 'sleep 4' >"$CASE_DIR/slow.sh"
+ln -s slow.sh "$CASE_DIR/slow_link.sh" # relative: still resolves when work/ is copied back to the host
+run "$CASE_DIR/slow.sh" >/dev/null 2>&1 </dev/null &
+sleep 1
+run "$CASE_DIR/slow.sh" >"$CASE_OUT" 2>&1 </dev/null
+expect_grep 'All slow.sh-[0-9]+ locks taken'
+# a symlink is its own lock, so it runs next to the original
+run "$CASE_DIR/slow_link.sh" >"$CASE_OUT" 2>&1 </dev/null
+expect_no_grep 'locks taken'
+wait
+
+# VCLOD_BATCH_JOBS=2: two at once, the third aborts
+case_config VCLOD_BATCH_JOBS=2
+run "$CASE_DIR/slow.sh" >/dev/null 2>&1 </dev/null &
+sleep 1 # started in the same instant, both would pick the same slot and one would abort
+run "$CASE_DIR/slow.sh" >/dev/null 2>&1 </dev/null &
+sleep 1
+ls "$CASE_DIR"/lock/*.LCK | wc -l >"$CASE_DIR/lock_count"
+expect_file "$CASE_DIR/lock_count" 2
+run "$CASE_DIR/slow.sh" >"$CASE_OUT" 2>&1 </dev/null
+expect_grep 'All slow.sh-[0-9]+ locks taken'
+wait
+
+# a lock whose process is gone is removed and the script runs
+case_config
+echo "echo ran >$CASE_DIR/stale_out" >"$CASE_DIR/quick.sh"
+echo 999999 >"$CASE_DIR/lock/quick.sh-$(stat -c %i "$CASE_DIR/quick.sh").1.LCK"
+run "$CASE_DIR/quick.sh" >"$CASE_OUT" 2>&1 </dev/null
+expect_grep 'Removing apparently false lock'
+expect_file "$CASE_DIR/stale_out" ran
+ls "$CASE_DIR"/lock/*.LCK >/dev/null 2>&1 && err "$NT_CASE: lock files left behind"

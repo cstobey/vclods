@@ -1,0 +1,2 @@
+[ -s "$NT_CAPTURE_DIR/while_output" ] || echo the loop runs again because this line was printed
+echo run >>"$NT_CAPTURE_DIR/while_output"

@@ -1,0 +1,11 @@
+[LOG] this line goes to slack as raw text
+[LOG] my_channel
+[LOG] tester
+[LOG] :test:
+[LOG] this line goes to slack as raw text
+[LOG] this line goes to slack as an attachment
+[LOG] vclod_logs
+[LOG] vclods-test-host
+[LOG] this line goes to slack as an attachment
+[LOG] the channel can come from a setting
+[LOG] set_channel

@@ -1,0 +1,4 @@
+# git run from below /app should not trip over the image's dangling /app/.git (entry 45)
+# REQUIRES: image
+( cd /app && env -u GIT_CEILING_DIRECTORIES git rev-parse --git-dir ) >"$CASE_OUT" 2>&1
+expect_no_grep 'modules/vclods'

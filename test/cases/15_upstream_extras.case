@@ -1,0 +1,22 @@
+# The extra runs the framework's original run_tests.sh did after its directory run (moved here when
+# test/ was split into suites). Fixtures are in cases/upstream_extras/. vclod's exit code is always 0
+# (KNOWN_BUGS.md), so a failed silent .diff test is detected by the log file it leaves behind.
+d="$CASE_DIR/run" ; mkdir -p "$d/logs"
+cp -R "$LOCAL_DIR/cases/upstream_extras/." "$d/"
+case_config
+
+# a single file renders without the directory run around it
+env CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$d/test_single_file.diff.sh" >"$CASE_OUT" 2>&1 </dev/null
+ls "$CASE_DIR"/logs/test_single_file.diff.sh.*.log >/dev/null 2>&1 && err "$NT_CASE: single file should render without the directory: $(cat "$CASE_DIR"/logs/test_single_file.diff.sh.*.log)"
+
+# a virtual single file (stdin as the script) finds its diff fixture in the current directory
+( cd "$d" && echo 'echo A single file needs to work by itself' | env CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" test_stdin.diff-test_single_file.sh >"$CASE_OUT" 2>&1 )
+ls "$CASE_DIR"/logs/test_stdin.diff-test_single_file.sh.*.log >/dev/null 2>&1 && err "$NT_CASE: virtual single file should render without the directory: $(cat "$CASE_DIR"/logs/test_stdin.diff-test_single_file.sh.*.log)"
+
+# O_ overrides reach the script (stdin script, so the name only decides the log file)
+( cd "$d" && echo 'echo $VCLOD_JOBS' | env O_VCLOD_JOBS=200 CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" test_cli_override_env.sh >"$CASE_OUT" 2>&1 )
+grep -q '\[LOG\] 200$' "$CASE_DIR"/logs/test_cli_override_env.sh.*.log 2>/dev/null || err "$NT_CASE: O_VCLOD_JOBS=200 should reach the script"
+
+# a directory of .sh scripts needs no SQL settings (sh_only/config is the global config: no database at all)
+( cd "$d" && env CONFIG_FILE="$d/sh_only/config" "$VCLOD_DO" "$d/sh_only/" >"$CASE_OUT" 2>&1 </dev/null )
+ls "$d"/logs/*.log >/dev/null 2>&1 && err "$NT_CASE: mysql should not be required when not used: $(cat "$d"/logs/*.log)"

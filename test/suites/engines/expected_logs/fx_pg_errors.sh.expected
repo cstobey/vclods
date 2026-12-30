@@ -1,0 +1,3 @@
+[LOG] error lines on stderr: 1
+[LOG] a failing query returns non-zero
+[LOG] a good query returns 0

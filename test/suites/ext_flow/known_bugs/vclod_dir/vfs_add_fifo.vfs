@@ -1,0 +1,4 @@
+echo the body follows the virtual header
+#fifo vfs_kb_header
+a header from a virtual file
+#run vfs_kb.add-vfs_kb_header.sh

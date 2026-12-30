@@ -1,0 +1,8 @@
+# slack_errors should keep the first 10 and the last 10 lines of a long error output, like .slack does (entry 21)
+mkdir -p "$CASE_DIR/cap"
+echo 'for i in $(seq 1 25) ; do echo >&2 "err line $i" ; done' >"$CASE_DIR/long_errors.sh"
+case_config "SLACK_API_URL=$TEST_WEBHOST/capture/e21_slack"
+env NT_CAPTURE_DIR="$CASE_DIR/cap" CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$CASE_DIR/long_errors.sh" >"$CASE_OUT" 2>&1 </dev/null
+jq -r '.attachments[0].blocks[0].text.text' "$NT_CAPTURE_DIR/e21_slack" >"$CASE_DIR/slack_text" 2>&1
+expect_grep 'err line 16$' "$CASE_DIR/slack_text"
+expect_no_grep 'err line 15$' "$CASE_DIR/slack_text"

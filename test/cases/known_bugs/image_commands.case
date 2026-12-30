@@ -1,0 +1,6 @@
+# the image should ship the commands the framework's alerting calls (checked without the suite's stubs)
+# REQUIRES: image
+real_path="${PATH#"$STUB_DIR:"}"
+for c in hostname mail ; do
+  env PATH="$real_path" which "$c" >/dev/null 2>&1 || err "$NT_CASE: no $c command in the image"
+done

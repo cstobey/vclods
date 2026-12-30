@@ -1,0 +1,3 @@
+[LOG] 1
+[LOG] a failing query returns non-zero
+[LOG] error lines on stdout: 0

@@ -1,0 +1,5 @@
+[LOG] the first step runs
+[LOG] this should fail with an error
+[ERROR] 02_fails.sh returned 5
+[LOG] the third step only runs when errors are allowed
+[LOG] the third step only runs when errors are allowed

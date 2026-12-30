@@ -1,0 +1,12 @@
+# A proposed replacement for connections/mssql (the code tested locally against a fake sqlcmd).
+# The fixed/ tests source this file over the framework's own function; nothing in vclods/ is edited.
+vclod_mssql_connection() {
+  # Exit code travels through a pipe: sqlcmd's status is written to fd 3 and read by the last stage; the data goes to fd 4.
+  # -b: a failing batch gives a non-zero exit code. -r0: errors (severity >= 11) go to stderr, so they alert.
+  # The password is in SQLCMDPASSWORD, not on the command line. A final GO is appended: sqlcmd 18 does not run a piped batch without one.
+  { { { { { cat ; printf '\nGO\n' ; } | SQLCMDPASSWORD="$4" sqlcmd -y 0 -X -b -r0 -S"$1" -d"$2" -U"$3" ${MSSQL_CONN_OPT:-} ; echo $? >&3; } |
+    sed -ur 's/\x00+$//' |
+    grep --line-buffered -E -v '[(][0-9]+ rows? affected[)]' |
+    grep --line-buffered -v 'Sqlcmd: Warning: The last operation was terminated because the user pressed CTRL+C.' >&4; } 3>&1; } | { read xs; return "${xs:-1}"; } } 4>&1
+}
+export vclod_mssql_connection

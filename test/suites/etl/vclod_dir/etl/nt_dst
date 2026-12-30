@@ -1,0 +1,12 @@
+CREATE OR REPLACE TEMPORARY TABLE tmp_nt_dst (
+  name VARCHAR(50) NOT NULL, #unique nt_dst name
+  amount INT NOT NULL #map nt_dst amount
+);
+#sync nt_dst
+#append SELECT CONCAT_WS(' ', name, amount) FROM nt_dst ORDER BY 1;
+
+CREATE OR REPLACE TABLE nt_dst (
+  nt_dst_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL UNIQUE,
+  amount INT NOT NULL
+) ENGINE=InnoDB;

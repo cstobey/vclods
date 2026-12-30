@@ -1,0 +1,8 @@
+# .dir should run a step whose file name contains a single quote (entry 22)
+d="$CASE_DIR/q" ; mkdir -p "$d/qsteps.sh"
+echo >"$d/qrun.dir-qsteps"
+echo 'echo the quoted step ran' >"$d/qsteps.sh/it's"
+case_config
+env CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$d/qrun.dir-qsteps" >"$CASE_OUT" 2>&1 </dev/null
+cat "$CASE_DIR"/logs/qrun.dir-qsteps.*.log >"$CASE_DIR/qlog" 2>/dev/null
+expect_grep '\[LOG\] the quoted step ran$' "$CASE_DIR/qlog"

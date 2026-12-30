@@ -1,0 +1,4 @@
+# Log names whose line counts depend on timing. For these only the set of distinct log lines is compared.
+# para_bucket.para.sh: with PARA_EXT_JOBS=2 the 12 lines are not always split 6/6 between buckets 1 and 2,
+# because a bucket goes to whichever job finishes first (seen 5/7 in run 12). See KNOWN_BUGS.md, entry 50.
+para_bucket.para.sh

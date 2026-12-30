@@ -1,0 +1,4 @@
+[WARNING] Missing file: /app/test/suites/ext_text/vclod_dir/nofile
+[ERROR] cat: /app/test/suites/ext_text/vclod_dir/nofile: No such file or directory
+[LOG] the body still passes through
+[ERROR] add_missing.add-nofile.sh returned 1

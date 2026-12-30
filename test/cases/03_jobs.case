@@ -1,0 +1,7 @@
+# VCLOD_JOBS caps how many scripts of a directory run at once
+d="$CASE_DIR/jobs" ; mkdir -p "$d"
+case_config VCLOD_JOBS=2
+for n in 1 2 3 4 5 ; do echo "echo s >>$CASE_DIR/timeline ; sleep 1 ; echo e >>$CASE_DIR/timeline" >"$d/job_$n.sh" ; done
+env CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$d/" >"$CASE_OUT" 2>&1 </dev/null
+awk '/s/ {n++ ; if (n > m) m = n} /e/ {n--} END {print "peak " m " left " n}' "$CASE_DIR/timeline" >"$CASE_DIR/peak"
+expect_file "$CASE_DIR/peak" 'peak 2 left 0'

@@ -1,0 +1,40 @@
+# A proposed replacement for connections/oracle. The fixed/ tests source it over the framework's function.
+vclod_oracle_connection() {
+  # For more on SET variables: https://docs.oracle.com/en/database/oracle/oracle-database/23/sqpug/SET-system-variable-summary.html
+  # If using a TNS-based connection, the hostname must be omitted (since it should be handled by the tnsnames.ora file)
+  # The exit code travels through a pipe (fd 3 to the last stage), the data through fd 4; no temp files.
+  # WHENEVER comes first so that a failed CONNECT also stops sqlplus. The credentials go on stdin, not the command line.
+  typeset connstr
+  [[ "$1" =~ [.] ]] && connstr="(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(Host=$1)(Port=1521))(CONNECT_DATA=(SID=$2)))" || connstr="$2"
+  { { { { { printf '%s\n' 'WHENEVER SQLERROR EXIT FAILURE' 'WHENEVER OSERROR EXIT FAILURE' "CONNECT $3/\"$4\"@$connstr" ; cat << 'EOF' ; cat ; } |
+SET ECHO OFF;
+SET ESC OFF;
+SET ESCCHAR OFF;
+SET EXITC ON;
+SET FEED OFF;
+SET HEA OFF;
+SET HEADS OFF;
+SET HIST 0;
+SET LINESIZE 80;
+SET LONG 2000000000;
+SET PAGES 0;
+SET PAU OFF;
+SET RECSEP EA;
+SET RECSEPCHAR `;
+SET ROWLIMIT OFF;
+SET SERVEROUT OFF;
+SET NEWP NONE;
+SET SQLN OFF;
+SET TAB OFF;
+SET TI OFF;
+SET TIMI OFF;
+SET TRIM ON;
+SET VER OFF;
+SET WRA ON;
+EOF
+    sqlplus -S -L /nolog ; echo $? >&3 ; } |
+    sed -Ezu 's/([^\n]{80})\n/\1/g;s/\s*`{80}/\n/g' |
+    awk '/^(ORA|SP2)-[0-9]+/ {print > "/dev/stderr"; fflush("/dev/stderr"); next} {print; fflush()}' >&4 ; } 3>&1 ; } | { read xs ; return "${xs:-1}" ; } } 4>&1
+}
+export vclod_oracle_connection
+export VCLOD_ORACLE_TEST_QUERY='SELECT NULL FROM DUAL;'

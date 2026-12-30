@@ -1,0 +1,6 @@
+[WARNING] Missing file: /app/test/suites/ext_text/vclod_dir/wrap_missing__beg
+[WARNING] Missing file: /app/test/suites/ext_text/vclod_dir/wrap_missing__end
+[ERROR] cat: /app/test/suites/ext_text/vclod_dir/wrap_missing__beg: No such file or directory
+[ERROR] cat: /app/test/suites/ext_text/vclod_dir/wrap_missing__end: No such file or directory
+[LOG] the body is still passed through
+[ERROR] wrap_missing.wrap.sh returned 1

@@ -1,0 +1,9 @@
+# Engine test names (log name without .<pid>.log) whose failure is a bug listed in KNOWN_BUGS.md (test/).
+# A mismatch on a name here prints ---KNOWN BUG engines/<name>; a pass prints ---FIXED?.
+ms_exit_code.sh
+ora_errors.sh
+ms_basic.sh
+ms_migrate.sh
+ms_errors.sh
+ms_go_errors.sh
+pg_secret.sh

@@ -1,0 +1,4 @@
+# Log names that fail only some of the time because of a listed bug.
+# A mismatch prints ---KNOWN BUG etl/<name>; a pass prints nothing (unlike known_failures, which says ---FIXED?).
+# co_inc.etldst: its generated .sh lines are plain awk commands, so entry 48 can lose their output. KNOWN_BUGS.md, entry 52.
+co_inc.etldst

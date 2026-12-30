@@ -1,0 +1,21 @@
+# Global config for the test suites. Connection settings come from the environment (README.md, "Run it without Docker"; the vclods-docker stack sets them).
+# Keep extension settings out of this file: put them in a config next to the test that needs them.
+VCLOD_USE_CGROUP=0 # the test container has no writable cgroup fs
+VCLOD_JOBS=20 # let's speed things up, but still test the waiting
+VCLOD_LOCK_DIR=/dev/shm/
+VCLOD_ERR_DIR=/dev/shm/
+VCLOD_MYSQL_HOST=${NT_MARIADB_HOST:?}
+VCLOD_MYSQL_USER=${NT_MARIADB_USER:?}
+VCLOD_MYSQL_PASSWORD=${NT_MARIADB_PASSWORD:?}
+VCLOD_MYSQL_DB=test
+VCLOD_POSTGRES_HOST=${NT_POSTGRES_HOST:?}
+VCLOD_POSTGRES_USER=${NT_POSTGRES_USER:?}
+VCLOD_POSTGRES_PASSWORD=${NT_POSTGRES_PASSWORD:?}
+VCLOD_POSTGRES_DB=test
+LOG_SQL_HOST=${NT_MARIADB_HOST:?}
+LOG_SQL_DB=test
+
+LOG_BASE_DIR=${LOCAL_DIR:?}/work/${NT_STAGE:-main}/logs/
+TEE_EXT_DIR=${LOCAL_DIR:?}/work/${NT_STAGE:-main}/files/
+OUT_EXT_DIR=${LOCAL_DIR:?}/work/${NT_STAGE:-main}/files/
+OPERATIONS_EMAIL=vclods-tests@example.invalid # goes to environment/stubs/bin/mail, never to a mail server

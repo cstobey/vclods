@@ -1,0 +1,13 @@
+CREATE OR REPLACE TEMPORARY TABLE tmp_nt_batch_ok (
+  name VARCHAR(50) NOT NULL, #unique nt_batch_ok name
+  amount INT NOT NULL #map nt_batch_ok amount
+) ENGINE=InnoDB;
+#mode nt_batch_ok batch #sync nt_batch_ok
+#append SELECT CONCAT_WS(' ', name, amount) FROM nt_batch_ok ORDER BY 1;
+
+CREATE OR REPLACE TABLE nt_batch_ok (
+  nt_batch_ok_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL UNIQUE,
+  amount INT NOT NULL
+) ENGINE=InnoDB;
+INSERT INTO nt_batch_ok (name, amount) VALUES ('old', 1), ('kept', 1);

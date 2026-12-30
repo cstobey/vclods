@@ -1,0 +1,3 @@
+ETL_EXT_DIR="$INPUT_DIR/etl"
+DIFF_EXT_DIR="$INPUT_DIR/diff"
+ETL_EXT_DEBUG_TEE=1 # keeps the generated SQL in work/etl_known_bugs/files/nt_batch_io

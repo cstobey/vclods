@@ -1,0 +1,8 @@
+# A proposed replacement for connections/postgres. The fixed/ tests source it over the framework's function.
+vclod_postgres_connection() {
+  typeset port=''
+  [[ "$1" == *:* ]] && port="${1##*:}"
+  env PGHOST="${1%:*}" ${port:+PGPORT="$port"} PGDATABASE="$2" PGUSER="$3" PGPASSWORD="$4" \
+    psql -AXtwq --set ON_ERROR_STOP=on
+}
+export vclod_postgres_connection

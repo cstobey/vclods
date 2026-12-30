@@ -1,0 +1,15 @@
+#!/bin/sh
+# Stub mail for the test suite: records the arguments, the message and any attachment instead of sending anything.
+# One file per subject: $NT_CAPTURE_DIR/mail.<subject with everything but letters and digits as _>
+subject=none ; args='' ; attach=''
+while [ $# -gt 0 ] ; do
+  case "$1" in
+    -s) subject="$2" ; args="$args -s '$2'" ; shift 2 ;;
+    -a) attach="$2" ; args="$args -a <file>" ; shift 2 ;;
+    *) args="$args $1" ; shift ;;
+  esac
+done
+{ echo "MAIL ARGS:$args" ; echo "MAIL BODY:" ; cat
+  [ -n "$attach" ] && { echo "MAIL ATTACHMENT:" ; cat "$attach" ; }
+} >>"${NT_CAPTURE_DIR:-/tmp}/mail.$(printf '%s' "$subject" | tr -c 'A-Za-z0-9' '_')"
+exit 0

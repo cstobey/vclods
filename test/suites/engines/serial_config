@@ -1,0 +1,4 @@
+# Global config for suites/engines/serial/: the engines config with one job at a time. These tests read the process list, and
+# the framework's own connections show the password there, so no other test may run next to them.
+. "${LOCAL_DIR:?}/suites/engines/config"
+VCLOD_JOBS=1

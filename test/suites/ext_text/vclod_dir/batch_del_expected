@@ -1,0 +1,6 @@
+INSERT INTO archive VALUES
+(1,'a')
+,(2,'b')
+;DELETE FROM live WHERE id IN (1|2);--doneINSERT INTO archive VALUES
+(3,'c')
+;DELETE FROM live WHERE id IN (3);--done

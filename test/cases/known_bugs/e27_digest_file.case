@@ -1,0 +1,7 @@
+# the end-of-run digest file in LOG_BASE_DIR should be removed once it is mailed (entry 27)
+mkdir -p "$CASE_DIR/mail"
+echo 'echo >&2 something for the digest' >"$CASE_DIR/noisy.sh"
+case_config
+env NT_CAPTURE_DIR="$CASE_DIR/mail" CONFIG_FILE="$CASE_DIR/config" "$VCLOD_DO" "$CASE_DIR/noisy.sh" >"$CASE_OUT" 2>&1 </dev/null
+ls "$CASE_DIR"/logs/[0-9]*.err >"$CASE_DIR/left" 2>/dev/null
+[ -s "$CASE_DIR/left" ] && err "$NT_CASE: digest file left behind: $(cat "$CASE_DIR/left")"
